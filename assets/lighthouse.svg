@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="96">
+<title>Lighthouse on a rocky island</title>
+<style>@media (max-width:140px){.island{transform:translateY(11px)}}</style>
+<g class="island"><svg width="100%" height="88" viewBox="0 0 100 44" preserveAspectRatio="xMaxYMid meet" shape-rendering="crispEdges">
+<defs>
+ <linearGradient id="light"><stop stop-color="#fdbe6b" stop-opacity="0"/><stop offset=".65" stop-color="#ffbd72" stop-opacity=".19"/><stop offset="1" stop-color="#ffe1a4" stop-opacity=".72"/></linearGradient>
+ <linearGradient id="beam"><stop stop-color="#ffd786" stop-opacity="0"/><stop offset="1" stop-color="#fff1c2" stop-opacity=".96"/></linearGradient>
+</defs>
+<path fill="#789dda" d="M9 8h1v1H9zM33 3h1v1h-1zM46 19h1v1h-1zM77 3h1v1h-1zM96 18h1v1h-1zM23 24h2v1h-2zM51 7h1v1h-1z"/>
+<path fill="#9dbfff" d="M23 8h1v5h-1zm-2 2h5v1h-5zM86 8h1v5h-1zm-2 2h5v1h-5zM37 23h1v3h-1zm-1 1h3v1h-3z"/>
+<path fill="#e6f0ff" d="M86 10h1v1h-1zM23 10h1v1h-1z"/>
+<path fill="#5071ab" opacity=".52" d="M10 29h7v-1h4v1h8v1H10zM73 21h6v-1h6v-1h5v1h6v1H73zM17 32h19v1H17zM86 26h12v1H86z"/>
+<path fill="url(#light)" d="M61 10V9H49V8H38V7H27V6H16V5H2v17h11v-1h9v-1h10v-1h9v-1h9v-1h7v-1h7v-6Z"/>
+<path fill="url(#beam)" d="M61 11H35v1H4v2h32v-1h25Z"/>
+<path fill="#172745" d="M46 34v-2h4v-2h6v-6h1v-8h-2v-3h3V9h-1V7h3V5h2V1h2v4h2v2h3v2h-1v4h3v3h-2v9h1v5h5v2h5v2z"/>
+<path fill="#365384" d="M58 7h3V5h4v2h3v1H58z"/>
+<path fill="#87aeef" d="M60 6h2V5h2v1h-2v1h-2zM57 8h12v1H57zM62 1h1v3h-1Z"/>
+<path fill="#ffd48c" d="M59 10h8v3h-8zM62 0h2v1h-2z"/>
+<path fill="#fff2c3" d="M59 10h4v3h-4z"/>
+<path fill="#875046" d="M64 10h1v3h-1z"/>
+<path fill="#7f9ed1" d="M55 13h16v1H55zM55 11h1v2h-1zM70 11h1v2h-1z"/>
+<path fill="#89afe7" d="M58 16h10v9h1v6H57v-6h1Z"/>
+<path fill="#e5efff" d="M58 16h6v10h1v4h-8v-5h1Z"/>
+<path fill="#5779b6" d="M66 16h2v9h1v6h-2v-6h-1Z"/>
+<path fill="#db8359" d="M58 20h10v3H58z"/>
+<path fill="#ffb472" d="M58 20h6v3h-6z"/>
+<path fill="#8a5150" d="M66 20h2v3h-2z"/>
+<path fill="#203658" d="M60 17h2v2h-2zM60 25h2v2h-2zM62 29h2v3h-2z"/>
+<path fill="#1d3153" d="M46 33v-6h2v-2h3v-2h1v2h2v2h2v5z"/>
+<path fill="#7394ca" d="M47 28h8v4h-8zM48 26h2v-1h2v1h-2v1h-2z"/>
+<path fill="#ffda96" d="M48 29h2v2h-2zM52 29h1v2h-1z"/>
+<path fill="#152846" d="M27 36v-1h6v-2h6v-1h4v-2h5v1h5v-2h4v2h12v-2h5v1h4v2h6v2h4v1h6v2H27Z"/>
+<path fill="#315186" d="M32 34h6v-2h5v-2h3v1h4v1h-4v2h-6v1h-8zM67 32h3v-2h4v1h4v1h4v1h3v2h-5v-1h-6v-1h-7zM51 32h2v-2h4v2h3v1h-9z"/>
+<path fill="#5b82c6" d="M37 33h4v1h-4zM43 30h3v1h-3zM52 31h4v1h-4zM71 30h3v1h-3zM76 32h3v1h-3zM82 34h3v1h-3z"/>
+<path fill="#4569ac" d="M2 35h13v1H2zM19 35h11v1H19zM42 35h15v1H42zM63 36h17v1H63zM86 36h13v1H86zM35 39h11v1H35zM50 41h8v1h-8zM68 39h15v1H68zM25 37h14v1H25z"/>
+<path fill="#91b5fd" d="M12 37h9v1h-9zM36 36h10v1H36zM47 38h7v1h-7zM75 37h10v1H75zM89 38h5v1h-5zM69 42h5v1h-5z"/>
+<path fill="#e8b472" d="M58 36h7v1h-7zM61 38h6v1h-6zM57 40h6v1h-6zM61 42h3v1h-3z"/>
+</svg></g></svg>

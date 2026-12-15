@@ -1,0 +1,35 @@
+name: Refresh profile activity
+
+on:
+  schedule:
+    - cron: '37 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-activity
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test tests/activity.test.mjs
+      - name: Generate both themes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/update-activity.mjs
+      - name: Save changed activity
+        run: |
+          git add README.md assets/skyline-dark.svg assets/skyline-light.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile activity"
+          git push
