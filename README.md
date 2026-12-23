@@ -22,7 +22,7 @@ I'm a **software engineer** from the Philippines, currently studying **computer 
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/skyline-light.svg" />
-    <img src="assets/skyline-light.svg" width="100%" alt="Weekly GitHub activity for the year through December 22, 2026. 3,003 contributions, 331 profile views, 12 followers and 6 stars earned." />
+    <img src="assets/skyline-light.svg" width="100%" alt="Weekly GitHub activity for the year through December 23, 2026. 3,002 contributions, 333 profile views, 12 followers and 6 stars earned." />
   </picture>
 </p>
 
