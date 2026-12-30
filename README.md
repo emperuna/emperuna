@@ -25,8 +25,14 @@ I'm a **software engineer** from the Philippines, currently studying **computer 
   </picture>
 </p>
 
-<img src="assets/lighthouse.svg" align="right" width="27%" alt="" />
+<p>
+  <picture><img src="assets/lighthouse.svg" align="right" width="27%" alt="" /></picture>
+  <picture><img src="assets/chat.svg" alt="" width="20" align="top" /></picture>
+  <strong>Connect</strong>
+</p>
 
-### <img src="assets/chat.svg" alt="" width="20" align="top" /> Connect
-
-[Portfolio&nbsp;↗](https://jeremygarin.me/)&nbsp;&nbsp;&nbsp;&nbsp;[LinkedIn&nbsp;↗](https://www.linkedin.com/in/jeremy-garin-b9299036a/) &nbsp;&nbsp;&nbsp; [Instagram&nbsp;↗](https://www.instagram.com/jg.app/)&nbsp;&nbsp;&nbsp;&nbsp;[X&nbsp;↗](https://x.com/emperuna)
+<p>
+  <a href="https://www.linkedin.com/in/jeremy-garin-b9299036a/" title="LinkedIn"><img src="assets/connect/linkedin.svg" alt="LinkedIn" width="44" height="44" /></a>
+  <a href="https://www.instagram.com/jg.app/" title="Instagram"><img src="assets/connect/instagram.svg" alt="Instagram" width="44" height="44" /></a>
+  <a href="https://x.com/emperuna" title="X"><img src="assets/connect/x.svg" alt="X" width="44" height="44" /></a>
+</p>
