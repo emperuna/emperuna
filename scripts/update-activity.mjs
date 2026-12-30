@@ -1,8 +1,9 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { fetchActivity } from './github.mjs';
 import { renderSkyline, summarize } from './skyline.mjs';
 
-const root = new URL('../', import.meta.url);
+const defaultOutput = new URL('../generated/', import.meta.url);
 
 // The badge repeats the same number for its drop shadow. Never treat a service
 // error, placeholder, or changed response as a real zero.
@@ -26,26 +27,21 @@ async function fetchViews() {
   return readViews(await response.text());
 }
 
-export function updateAlt(markdown, alt) {
-  const target = /(<img src="assets\/skyline-light\.svg"[^>]*\balt=")[^"]*"/;
-  if (!target.test(markdown)) throw new Error('Missing skyline image in README.md');
-  return markdown.replace(target, (_, prefix) => prefix + alt + '"');
-}
-
-export async function updateActivity({ days, followers, stars, views }, directory = root) {
+export async function updateActivity({ days, followers, stars, views }, directory = defaultOutput) {
   const data = summarize({ days, followers, stars, views });
-  const readme = new URL('README.md', directory);
-  const markdown = updateAlt(await readFile(readme, 'utf8'), data.alt);
   const dark = renderSkyline(data, 'dark');
   const light = renderSkyline(data, 'light');
+  const output = new URL(directory);
+  if (!output.pathname.endsWith('/')) output.pathname += '/';
+  await mkdir(output, { recursive: true });
   await Promise.all([
-    writeFile(new URL('assets/skyline-dark.svg', directory), dark),
-    writeFile(new URL('assets/skyline-light.svg', directory), light),
-    writeFile(readme, markdown),
+    writeFile(new URL('skyline-dark.svg', output), dark),
+    writeFile(new URL('skyline-light.svg', output), light),
   ]);
 }
 
 if (import.meta.main) {
   const [github, views] = await Promise.all([fetchActivity(process.env.GITHUB_TOKEN), fetchViews()]);
-  await updateActivity({ ...github, views });
+  const output = process.argv[2] ? pathToFileURL(process.argv[2]) : defaultOutput;
+  await updateActivity({ ...github, views }, output);
 }

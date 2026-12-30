@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { fetchActivity } from '../scripts/github.mjs';
 import { renderSkyline, summarize } from '../scripts/skyline.mjs';
-import { readViews, updateActivity, updateAlt } from '../scripts/update-activity.mjs';
+import { readViews, updateActivity } from '../scripts/update-activity.mjs';
 
 function calendar(start, length, n = 0) {
   return Array.from({ length }, (_, i) => ({
@@ -43,33 +43,35 @@ test('handles an empty year and rejects incomplete or duplicated dates', () => {
   assert.throws(() => summarize(stats));
 });
 
-test('uses the visible Komarev count and updates only the skyline description', () => {
+test('uses the visible Komarev count', () => {
   assert.equal(readViews('<text>Profile views</text><text x="3">1,024</text><text>1,024</text>'), 1024);
   assert.throws(() => readViews('<text>Service unavailable</text>'));
-  const old = '<img src="assets/skyline-light.svg" width="100%" alt="Old" />';
-  assert.equal(updateAlt(old, 'New'), old.replace('Old', 'New'));
-  assert.throws(() => updateAlt('unrelated text', 'New'));
 });
 
-test('regenerates both themes and the accessible description without changing other copy', async (t) => {
+test('generates just the two accessible charts and preserves them on invalid input', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'profile-activity-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const root = pathToFileURL(dir + '/');
-  const input = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  await mkdir(join(dir, 'assets'));
-  await writeFile(join(dir, 'README.md'), input);
-  const files = ['README.md', 'assets/skyline-dark.svg', 'assets/skyline-light.svg'];
-  const read = () => Promise.all(files.map((file) => readFile(join(dir, file), 'utf8')));
+  const output = pathToFileURL(dir);
   const stats = { days: calendar('2026-02-01', 365, 4), followers: 20, stars: 32, views: 3400 };
-  await updateActivity(stats, root);
-  const first = await read();
-  assert.equal(first[0], updateAlt(input, summarize(stats).alt));
-  assert.notEqual(first[1], first[2]);
-  for (const svg of first.slice(1)) assert.ok(svg.includes(summarize(stats).alt));
-  await updateActivity(stats, root);
-  assert.deepEqual(await read(), first);
-  await assert.rejects(updateActivity({ ...stats, days: [] }, root));
-  assert.deepEqual(await read(), first);
+  await updateActivity(stats, output);
+  const names = (await readdir(dir)).sort();
+  assert.deepEqual(names, ['skyline-dark.svg', 'skyline-light.svg']);
+  const readCharts = () => Promise.all(names.map((file) => readFile(join(dir, file), 'utf8')));
+  const first = await readCharts();
+  assert.notEqual(first[0], first[1]);
+  for (const svg of first) assert.ok(svg.includes(summarize(stats).alt));
+  await updateActivity(stats, pathToFileURL(dir + '/'));
+  assert.deepEqual(await readCharts(), first);
+  await assert.rejects(updateActivity({ ...stats, days: [] }, output));
+  assert.deepEqual(await readCharts(), first);
+});
+
+test('validates stats before creating the output directory', async (t) => {
+  const parent = await mkdtemp(join(tmpdir(), 'profile-activity-'));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  const output = pathToFileURL(join(parent, 'generated'));
+  await assert.rejects(updateActivity({ days: [], views: 0, followers: 0, stars: 0 }, output));
+  await assert.rejects(readdir(join(parent, 'generated')), { code: 'ENOENT' });
 });
 
 test('paginates public repositories and rejects partial GraphQL results', async (t) => {

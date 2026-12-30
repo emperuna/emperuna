@@ -1,4 +1,4 @@
-// Regenerate the checked-in light and dark charts with scripts/update-activity.mjs.
+// Generate both charts locally with `node scripts/update-activity.mjs`.
 const format = (n) => n.toLocaleString('en-US');
 const dateText = (date, month = 'long') =>
   new Date(date).toLocaleDateString('en-US', {

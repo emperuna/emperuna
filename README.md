@@ -20,9 +20,8 @@ I'm a **software engineer** from the Philippines, currently studying **computer 
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/skyline-light.svg" />
-    <img src="assets/skyline-light.svg" width="100%" alt="Weekly GitHub activity for the year through December 15, 2026. 3,020 contributions, 312 profile views, 12 followers and 6 stars earned." />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/emperuna/emperuna/refs/heads/chore/profile-stats/skyline-dark.svg" />
+    <img src="https://raw.githubusercontent.com/emperuna/emperuna/refs/heads/chore/profile-stats/skyline-light.svg" width="100%" alt="Weekly GitHub contributions over the past year, profile views, followers, and stars earned." />
   </picture>
 </p>
 
